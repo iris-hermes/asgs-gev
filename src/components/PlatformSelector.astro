@@ -1,0 +1,38 @@
+---
+import type { Platform } from '../data/kalender';
+
+interface Props {
+  active?: Platform;
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+const options: Array<{ platform: Platform; path: string; label: string; hint: string }> = [
+  { platform: 'ios', path: 'kalender/iphone/', label: 'iPhone / iPad', hint: 'Apple Kalender' },
+  { platform: 'android', path: 'kalender/android/', label: 'Android', hint: 'Google Kalender' },
+  { platform: 'desktop', path: 'kalender/rechner/', label: 'Rechner', hint: 'Google Kalender im Browser' },
+];
+---
+
+<nav class:list={['platform-selector', compact && 'platform-selector-compact']} aria-label="Gerät auswählen">
+  <p class="selector-title">Auf welchem Gerät richten Sie den Kalender ein?</p>
+  <ul class="selector-list">
+    {
+      options.map((option) => (
+        <li>
+          <a
+            class="selector-option"
+            href={`${base}${option.path}?platform=${option.platform}`}
+            data-platform={option.platform}
+          >
+            <span class="selector-label">{option.label}</span>
+            <span class="selector-hint">{option.hint}</span>
+            <span class="detected-badge" hidden>Für Ihr Gerät erkannt</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

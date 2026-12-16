@@ -1,0 +1,76 @@
+---
+import KalenderLayout from '../../layouts/KalenderLayout.astro';
+import PlatformSelector from '../../components/PlatformSelector.astro';
+import CopyUrlButton from '../../components/CopyUrlButton.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import Step from '../../components/Step.astro';
+---
+
+<KalenderLayout
+  title="Kalender auf dem iPhone einbinden"
+  description="Anleitung: Den Schulkalender mit der Apple Kalender-App auf iPhone oder iPad abonnieren."
+  pagePlatform="ios"
+>
+  <nav class="breadcrumb" aria-label="Brotkrumennavigation">
+    <a href={import.meta.env.BASE_URL + 'kalender/'}>Kalender</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">iPhone / iPad</span>
+  </nav>
+
+  <header class="page-header">
+    <p class="eyebrow">Apple Kalender</p>
+    <h1>Schulkalender auf dem iPhone oder iPad einbinden</h1>
+    <p class="lead">
+      Mit der integrierten Kalender-App auf iPhone und iPad abonnieren Sie den Schulkalender in vier
+      Schritten. Sie benötigen nur die Kalender-URL von der <a href={import.meta.env.BASE_URL + 'kalender/'}>Übersichtsseite</a>.
+    </p>
+  </header>
+
+  <PlatformSelector compact />
+
+  <ol class="steps-timeline" role="list">
+    <li>
+      <Step number={1} title="Kalender-App öffnen" id="schritt-1">
+        <p>
+          Öffnen Sie die Apple-App <strong>„Kalender“</strong>. Tippen Sie unten in der Leiste auf
+          <strong>„Kalender“</strong>, um zur Kalenderliste zu wechseln.
+        </p>
+      </Step>
+    </li>
+    <li>
+      <Step number={2} title="Kalenderabonnement hinzufügen" id="schritt-2">
+        <p>
+          Tippen Sie unten auf <strong>„Hinzufügen“</strong> und anschließend auf
+          <strong>„Kalenderabonnement hinzufügen“</strong>.
+        </p>
+      </Step>
+    </li>
+    <li>
+      <Step number={3} title="Kalender-URL einfügen und abonnieren" id="schritt-3">
+        <p>
+          Fügen Sie die Kalender-URL in das Eingabefeld ein und tippen Sie auf
+          <strong>„Abonnieren“</strong>.
+        </p>
+        <CopyUrlButton compact buttonLabel="URL kopieren" />
+      </Step>
+    </li>
+    <li>
+      <Step number={4} title="Termine prüfen" id="schritt-4">
+        <p>
+          Die Termine sollten nun in der Monatsansicht erscheinen. Falls der Schulkalender noch nicht
+          sichtbar ist, öffnen Sie oben links über das Menüsymbol die Kalenderliste und aktivieren Sie
+          den Eintrag.
+        </p>
+        <Screenshot name="apple-result" />
+      </Step>
+    </li>
+  </ol>
+
+  <aside class="note note-tip" aria-labelledby="tipp-iphone">
+    <h2 id="tipp-iphone">Tipp</h2>
+    <p>
+      Sie können den Schulkalender in der Kalenderliste auch ein- und ausblenden, ohne das Abonnement zu
+      löschen. Neue Termine werden automatisch abgerufen.
+    </p>
+  </aside>
+</KalenderLayout>

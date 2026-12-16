@@ -1,0 +1,18 @@
+---
+// Weiterleitung auf die Kalender-Übersicht (Einstieg für Eltern).
+const target = `${import.meta.env.BASE_URL}kalender/`;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>GEV-Anleitungen</title>
+  </head>
+  <body>
+    <p>Weiterleitung zur <a href={target}>Kalender-Anleitung</a> …</p>
+  </body>
+</html>

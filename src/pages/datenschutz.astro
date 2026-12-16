@@ -1,0 +1,41 @@
+---
+import KalenderLayout from '../layouts/KalenderLayout.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<KalenderLayout
+  title="Datenschutzerklärung"
+  description="Datenschutzerklärung der GEV-Anleitungen – Platzhalter, Inhalte werden von der Gesamtelternvertretung ergänzt."
+>
+  <nav class="breadcrumb" aria-label="Brotkrumennavigation">
+    <a href={`${base}kalender/`}>Kalender</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Datenschutzerklärung</span>
+  </nav>
+
+  <header class="page-header">
+    <p class="eyebrow">Rechtliches</p>
+    <h1>Datenschutzerklärung</h1>
+  </header>
+
+  <aside class="note note-warning" aria-labelledby="platzhalter-datenschutz">
+    <h2 id="platzhalter-datenschutz">Platzhalter</h2>
+    <p>
+      Diese Seite ist ein Platzhalter. Die Datenschutzerklärung wird von der GEV erstellt und geprüft,
+      bevor die Seite veröffentlicht wird.
+    </p>
+  </aside>
+
+  <section aria-labelledby="hosting">
+    <h2 id="hosting">Hosting und Tracking</h2>
+    <p>
+      Die Anleitungen werden als statische Website über GitHub Pages bereitgestellt. GitHub ist ein
+      Anbieter mit Sitz in den USA; beim Aufruf werden daher technisch notwendige Verbindungsdaten
+      verarbeitet. Die Seite selbst setzt keine Cookies, kein Tracking und keine Analysewerkzeuge ein.
+    </p>
+    <p>
+      Die Geräte-Erkennung und die gewählte Einstellung erfolgen ausschließlich lokal in Ihrem Browser
+      und werden nicht an einen Server übertragen.
+    </p>
+  </section>
+</KalenderLayout>

@@ -1,0 +1,23 @@
+---
+interface Props {
+  number: number;
+  title: string;
+  headingLevel?: 2 | 3;
+  id?: string;
+}
+
+const { number, title, headingLevel = 2, id } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<section class="step" id={id} aria-labelledby={id ? `${id}-title` : undefined}>
+  <div class="step-head">
+    <span class="step-number" aria-hidden="true">{number}</span>
+    <Heading class="step-title" id={id ? `${id}-title` : undefined}>
+      <span class="visually-hidden">Schritt {number}: </span>{title}
+    </Heading>
+  </div>
+  <div class="step-body">
+    <slot />
+  </div>
+</section>

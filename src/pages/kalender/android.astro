@@ -1,0 +1,102 @@
+---
+import KalenderLayout from '../../layouts/KalenderLayout.astro';
+import PlatformSelector from '../../components/PlatformSelector.astro';
+import CopyUrlButton from '../../components/CopyUrlButton.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import Step from '../../components/Step.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<KalenderLayout
+  title="Kalender auf Android einbinden"
+  description="Anleitung: Den Schulkalender in Google Kalender (Browser und App) auf Android einbinden."
+  pagePlatform="android"
+>
+  <nav class="breadcrumb" aria-label="Brotkrumennavigation">
+    <a href={`${base}kalender/`}>Kalender</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Android</span>
+  </nav>
+
+  <header class="page-header">
+    <p class="eyebrow">Google Kalender</p>
+    <h1>Schulkalender auf Android einbinden</h1>
+    <p class="lead">
+      Bei Google Kalender richten Sie den Schulkalender einmal im Browser ein. Anschließend können Sie
+      ihn auch in der Google Kalender App auf dem Smartphone sichtbar schalten.
+    </p>
+  </header>
+
+  <PlatformSelector compact />
+
+  <section aria-labelledby="browser">
+    <h2 id="browser" class="section-title">1. Google Kalender im Browser einrichten</h2>
+    <p>
+      Die Einrichtung erfolgt im Browser – das funktioniert auf dem Smartphone ebenso wie am Rechner.
+    </p>
+    <ol class="steps-timeline" role="list">
+      <li>
+        <Step number={1} title="Google Kalender öffnen" headingLevel={3} id="android-1">
+          <p>
+            Öffnen Sie <strong>calendar.google.com</strong> im Browser und melden Sie sich bei Bedarf mit
+            Ihrem Google-Konto an.
+          </p>
+        </Step>
+      </li>
+      <li>
+        <Step number={2} title="Weitere Kalender aufklappen" headingLevel={3} id="android-2">
+          <p>
+            Klicken Sie in der Seitenleiste unter <strong>„Meine Kalender“</strong> auf das
+            <strong>Pluszeichen</strong> neben <strong>„Weitere Kalender“</strong>.
+          </p>
+          <Screenshot name="google-web-add" />
+        </Step>
+      </li>
+      <li>
+        <Step number={3} title="Kalender per URL hinzufügen" headingLevel={3} id="android-3">
+          <p>
+            Wählen Sie <strong>„Per URL“</strong>, fügen Sie die Kalender-URL in das Feld
+            <strong>„URL des Kalenders“</strong> ein und klicken Sie auf
+            <strong>„Kalender hinzufügen“</strong>.
+          </p>
+          <CopyUrlButton compact buttonLabel="URL kopieren" />
+          <Screenshot name="google-web-url" />
+        </Step>
+      </li>
+      <li>
+        <Step number={4} title="Termine ansehen" headingLevel={3} id="android-4">
+          <p>
+            Die öffentlichen Termine der Schule sind nun in der Kalenderansicht sichtbar – hier ein
+            Beispiel aus der Monatsansicht.
+          </p>
+          <Screenshot name="google-web-result" />
+        </Step>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="app">
+    <h2 id="app" class="section-title">2. Kalender in der Google Kalender App anzeigen</h2>
+    <ol class="steps-timeline" role="list">
+      <li>
+        <Step number={5} title="Kalender in der App aktivieren" headingLevel={3} id="android-5">
+          <p>
+            Öffnen Sie die Google Kalender App auf Ihrem Android-Smartphone, öffnen Sie die Kalenderliste
+            und haken Sie den Kalender der Schule an. Tippen Sie anschließend auf
+            <strong>„Jetzt synchronisieren“</strong>, damit die Termine sofort erscheinen.
+          </p>
+          <Screenshot name="google-app-sync" />
+        </Step>
+      </li>
+    </ol>
+  </section>
+
+  <aside class="note note-tip" aria-labelledby="tipp-android">
+    <h2 id="tipp-android">Tipp</h2>
+    <p>
+      Falls Sie am Smartphone eine andere Kalender-App als Google Kalender verwenden, fragen Sie bei Ihrer
+      App nach der Funktion „Per URL hinzufügen“ oder „Kalender abonnieren“ – die Kalender-URL aus
+      Schritt 3 bleibt dieselbe.
+    </p>
+  </aside>
+</KalenderLayout>

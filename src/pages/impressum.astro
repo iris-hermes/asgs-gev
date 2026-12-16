@@ -1,0 +1,37 @@
+---
+import KalenderLayout from '../layouts/KalenderLayout.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<KalenderLayout
+  title="Impressum"
+  description="Impressum der GEV-Anleitungen – Platzhalter, Inhalte werden von der Gesamtelternvertretung ergänzt."
+>
+  <nav class="breadcrumb" aria-label="Brotkrumennavigation">
+    <a href={`${base}kalender/`}>Kalender</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Impressum</span>
+  </nav>
+
+  <header class="page-header">
+    <p class="eyebrow">Rechtliches</p>
+    <h1>Impressum</h1>
+  </header>
+
+  <aside class="note note-warning" aria-labelledby="platzhalter-impressum">
+    <h2 id="platzhalter-impressum">Platzhalter</h2>
+    <p>
+      Diese Seite ist ein Platzhalter. Die verbindlichen Impressumsangaben (verantwortliche
+      Gesamtelternvertretung, Anschrift und Kontaktmöglichkeit) liefert und freigibt die GEV, bevor die
+      Seite veröffentlicht wird.
+    </p>
+  </aside>
+
+  <section aria-labelledby="angaben">
+    <h2 id="angaben">Angaben zur verantwortlichen Stelle</h2>
+    <p>
+      Verantwortlich für dieses Angebot ist die Gesamtelternvertretung der Schule. Die vollständigen
+      Angaben werden hier ergänzt.
+    </p>
+  </section>
+</KalenderLayout>

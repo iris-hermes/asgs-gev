@@ -1,0 +1,79 @@
+---
+import KalenderLayout from '../../layouts/KalenderLayout.astro';
+import PlatformSelector from '../../components/PlatformSelector.astro';
+import CopyUrlButton from '../../components/CopyUrlButton.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import Step from '../../components/Step.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<KalenderLayout
+  title="Kalender am Rechner einbinden"
+  description="Anleitung: Den Schulkalender am Rechner in Google Kalender per URL einbinden."
+  pagePlatform="desktop"
+>
+  <nav class="breadcrumb" aria-label="Brotkrumennavigation">
+    <a href={`${base}kalender/`}>Kalender</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Rechner</span>
+  </nav>
+
+  <header class="page-header">
+    <p class="eyebrow">Google Kalender am Desktop</p>
+    <h1>Schulkalender am Rechner einbinden</h1>
+    <p class="lead">
+      Am Rechner richten Sie den Schulkalender in wenigen Schritten in Google Kalender im Browser ein.
+      Die Strecke entspricht der Einrichtung im Browser auf dem Smartphone.
+    </p>
+  </header>
+
+  <PlatformSelector compact />
+
+  <ol class="steps-timeline" role="list">
+    <li>
+      <Step number={1} title="Google Kalender öffnen und anmelden" id="rechner-1">
+        <p>
+          Öffnen Sie <strong>calendar.google.com</strong> in Ihrem Browser (Chrome, Firefox, Edge oder
+          Safari) und melden Sie sich bei Bedarf mit Ihrem Google-Konto an.
+        </p>
+      </Step>
+    </li>
+    <li>
+      <Step number={2} title="Weitere Kalender aufklappen" id="rechner-2">
+        <p>
+          Klicken Sie in der Seitenleiste unter <strong>„Meine Kalender“</strong> auf das
+          <strong>Pluszeichen</strong> neben <strong>„Weitere Kalender“</strong>.
+        </p>
+        <Screenshot name="google-web-add" />
+      </Step>
+    </li>
+    <li>
+      <Step number={3} title="Kalender per URL hinzufügen" id="rechner-3">
+        <p>
+          Wählen Sie <strong>„Per URL“</strong>, fügen Sie die Kalender-URL in das Feld
+          <strong>„URL des Kalenders“</strong> ein und klicken Sie auf
+          <strong>„Kalender hinzufügen“</strong>.
+        </p>
+        <CopyUrlButton compact buttonLabel="URL kopieren" />
+        <Screenshot name="google-web-url" />
+      </Step>
+    </li>
+    <li>
+      <Step number={4} title="Termine prüfen" id="rechner-4">
+        <p>
+          Der Schulkalender erscheint nun in der Seitenleiste und seine Termine werden in der
+          Monatsansicht angezeigt – hier ein Beispielbild.
+        </p>
+        <Screenshot name="google-web-result" />
+      </Step>
+    </li>
+  </ol>
+
+  <aside class="note note-tip" aria-labelledby="tipp-rechner">
+    <h2 id="tipp-rechner">Tipp</h2>
+    <p>
+      Der Kalender wird mit Ihrem Google-Konto synchronisiert und ist damit auch in der Google Kalender
+      App auf Ihrem Smartphone verfügbar.
+    </p>
+  </aside>
+</KalenderLayout>

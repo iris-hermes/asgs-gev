@@ -1,0 +1,16 @@
+---
+import { calendarUrl } from '../data/kalender';
+
+interface Props {
+  compact?: boolean;
+  buttonLabel?: string;
+}
+
+const { compact = false, buttonLabel = 'Kalender-URL kopieren' } = Astro.props;
+---
+
+<div class:list={['copy-url', compact && 'copy-url-compact']} data-copy-url={calendarUrl}>
+  <code class="copy-url-value">{calendarUrl}</code>
+  <button type="button" class="copy-button" data-copy-action>{buttonLabel}</button>
+  <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+</div>
