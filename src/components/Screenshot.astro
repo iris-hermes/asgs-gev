@@ -1,5 +1,5 @@
 ---
-import { screenshots, type ScreenshotName } from '../data/screenshots';
+import { screenshots, type ScreenshotName, type ScreenshotMeta } from '../data/screenshots';
 
 interface Props {
   name: ScreenshotName;
@@ -7,106 +7,139 @@ interface Props {
 }
 
 const { name, eager = false } = Astro.props;
-const meta = screenshots[name];
+const meta = screenshots[name] as ScreenshotMeta;
 
-// Alle aufbereiteten Derivate werden beim Build eingebunden. Pro Breite und
-// Format wird eine vorhandene .dark-Variante bevorzugt, sonst .light.
+// Alle aufbereiteten Derivate werden beim Build eingebunden. Pro Theme werden
+// die vorhandenen Breiten verwendet; PNG-Master dienen der Lightbox, sofern
+// vorhanden. Ältere Screenshots ohne PNG-Master nutzen das größte WebP.
 const files = import.meta.glob('/src/assets/images/kalender/*', {
   eager: true,
   query: '?url',
   import: 'default',
 }) as Record<string, string>;
 
-const fileFor = (format: 'webp' | 'avif', width: number): string | undefined => {
-  const base = `/src/assets/images/kalender/${name}.w${width}`;
-  return files[`${base}.dark.${format}`] ?? files[`${base}.light.${format}`];
+type Theme = 'light' | 'dark';
+type ImageFormat = 'webp' | 'avif';
+
+const fileFor = (theme: Theme, format: ImageFormat, width: number): string | undefined =>
+  files[`/src/assets/images/kalender/${name}.w${width}.${theme}.${format}`];
+
+const widthsFor = (theme: Theme): number[] => {
+  const widths = new Set<number>();
+  const pattern = new RegExp(`/images/kalender/${name}\\.w(\\d+)\\.${theme}\\.webp$`);
+  for (const key of Object.keys(files)) {
+    const match = key.match(pattern);
+    if (match) widths.add(Number(match[1]));
+  }
+  return [...widths].sort((a, b) => a - b);
 };
 
-const widthSet = new Set<number>();
-for (const key of Object.keys(files)) {
-  const match = key.match(new RegExp(`/images/kalender/${name}\\.w(\\d+)\\.(light|dark)\\.webp$`));
-  if (match) widthSet.add(Number(match[1]));
-}
-const widths = [...widthSet].sort((a, b) => a - b);
-if (widths.length === 0) {
-  throw new Error(`Keine Bildderivate für "${name}" gefunden.`);
-}
-
-const webpSrcset = widths
-  .map((width) => ({ width, url: fileFor('webp', width) }))
-  .filter((entry): entry is { width: number; url: string } => Boolean(entry.url))
-  .map((entry) => `${entry.url} ${entry.width}w`)
-  .join(', ');
-
-const avifSrcset = widths
-  .map((width) => ({ width, url: fileFor('avif', width) }))
-  .filter((entry): entry is { width: number; url: string } => Boolean(entry.url))
-  .map((entry) => `${entry.url} ${entry.width}w`)
-  .join(', ');
-
-const largest = widths[widths.length - 1];
-const fallbackUrl = fileFor('webp', largest) ?? '';
-const fullUrl = fallbackUrl;
+const srcsetFor = (theme: Theme, format: ImageFormat, widths: number[]): string =>
+  widths
+    .map((width) => ({ width, url: fileFor(theme, format, width) }))
+    .filter((entry): entry is { width: number; url: string } => Boolean(entry.url))
+    .map((entry) => `${entry.url} ${entry.width}w`)
+    .join(', ');
 
 const sizes = '(min-width: 56rem) 42rem, calc(100vw - 3rem)';
+const themes: Theme[] = meta.dark ? ['light', 'dark'] : ['light'];
 
-const lightboxAttrs = {
-  'data-lightbox-trigger': '',
-  'data-full': fullUrl,
-  'data-alt': meta.alt,
-  'data-caption': meta.caption,
-  'data-label': meta.hotspot.label,
-  'data-width': meta.width,
-  'data-height': meta.height,
-  'data-hx': meta.hotspot.x,
-  'data-hy': meta.hotspot.y,
-  'data-hw': meta.hotspot.w,
-  'data-hh': meta.hotspot.h,
-};
+const variants = themes.map((theme) => {
+  const variant = theme === 'light' ? meta.light : meta.dark!;
+  const widths = widthsFor(theme);
+  if (widths.length === 0) {
+    throw new Error(`Keine Bildderivate für "${name}" (${theme}) gefunden.`);
+  }
+
+  const largest = widths[widths.length - 1];
+  const fallbackUrl = fileFor(theme, 'webp', largest) ?? '';
+  const fullUrl = files[`/src/assets/images/kalender/${name}.${theme}.png`] ?? fallbackUrl;
+  const hotspots = meta.hotspots.flatMap((hotspot, index) => {
+    const area = theme === 'light' ? hotspot.light : hotspot.dark;
+    return area ? [{ ...area, label: hotspot.label, number: index + 1 }] : [];
+  });
+
+  return {
+    theme,
+    width: variant.width,
+    height: variant.height,
+    webpSrcset: srcsetFor(theme, 'webp', widths),
+    avifSrcset: srcsetFor(theme, 'avif', widths),
+    fallbackUrl,
+    hotspots,
+    lightboxAttrs: {
+      'data-lightbox-trigger': '',
+      'data-full': fullUrl,
+      'data-alt': meta.alt,
+      'data-caption': meta.caption,
+      'data-hotspots': JSON.stringify(hotspots),
+    },
+  };
+});
+
+const portrait = meta.light.height > meta.light.width * 1.15;
 ---
 
 <figure class="screenshot" id={`screenshot-${name}`}>
-  <div class="device-card">
-    <div
-      class:list={['shot-frame', meta.height > meta.width * 1.15 && 'shot-frame-portrait']}
-      style={`aspect-ratio: ${meta.width} / ${meta.height}`}
-    >
-      <button
-        type="button"
-        class="shot-open"
-        aria-label="Screenshot vergrößert anzeigen"
-        {...lightboxAttrs}
-      >
-        <picture>
-          {avifSrcset && <source type="image/avif" srcset={avifSrcset} sizes={sizes} />}
-          <source type="image/webp" srcset={webpSrcset} sizes={sizes} />
-          <img
-            src={fallbackUrl}
-            alt={meta.alt}
-            width={meta.width}
-            height={meta.height}
-            loading={eager ? 'eager' : 'lazy'}
-            decoding="async"
-          />
-        </picture>
-      </button>
-      <button
-        type="button"
-        class="hotspot"
-        aria-label={`${meta.hotspot.label} – Screenshot vergrößert anzeigen`}
-        style={`--hx: ${meta.hotspot.x}%; --hy: ${meta.hotspot.y}%; --hw: ${meta.hotspot.w}%; --hh: ${meta.hotspot.h}%`}
-        {...lightboxAttrs}
-      >
-        <span class="hotspot-badge" aria-hidden="true">1</span>
-      </button>
+  <div class:list={['device-card']}>
+    <div class:list={['shot-frame', portrait && 'shot-frame-portrait', meta.dark && 'has-dark-variant']}>
+      {
+        variants.map((variant) => (
+          <div
+            class:list={['shot-variant', `shot-variant-${variant.theme}`]}
+            style={`aspect-ratio: ${variant.width} / ${variant.height}`}
+          >
+            <button
+              type="button"
+              class="shot-open"
+              aria-label="Screenshot vergrößert anzeigen"
+              {...variant.lightboxAttrs}
+            >
+              <picture>
+                {variant.avifSrcset && (
+                  <source type="image/avif" srcset={variant.avifSrcset} sizes={sizes} />
+                )}
+                <source type="image/webp" srcset={variant.webpSrcset} sizes={sizes} />
+                <img
+                  src={variant.fallbackUrl}
+                  alt={meta.alt}
+                  width={variant.width}
+                  height={variant.height}
+                  loading={eager ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </picture>
+            </button>
+            {
+              variant.hotspots.map((hotspot) => (
+                <button
+                  type="button"
+                  class:list={['hotspot', (hotspot.w < 8 || hotspot.h < 5) && 'hotspot-compact']}
+                  aria-label={`${hotspot.label} – Screenshot vergrößert anzeigen`}
+                  style={`--hx: ${hotspot.x}%; --hy: ${hotspot.y}%; --hw: ${hotspot.w}%; --hh: ${hotspot.h}%`}
+                  {...variant.lightboxAttrs}
+                >
+                  <span class="hotspot-badge" aria-hidden="true">{hotspot.number}</span>
+                </button>
+              ))
+            }
+          </div>
+        ))
+      }
     </div>
   </div>
   <figcaption>
     <p class="shot-caption">{meta.caption}</p>
-    <p class="shot-hotspot-note">
-      <span class="badge-inline" aria-hidden="true">1</span>
-      {meta.hotspot.label}
-      <span class="hotspot-hint">– Screenshot antippen zum Vergrößern</span>
-    </p>
+    <ul class="shot-hotspot-list" aria-label="Markierungen im Screenshot">
+      {
+        meta.hotspots.map((hotspot, index) => (
+          <li>
+            <span class="badge-inline" aria-hidden="true">{index + 1}</span>
+            <span>{hotspot.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="hotspot-hint">Screenshot antippen zum Vergrößern</p>
   </figcaption>
 </figure>

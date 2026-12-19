@@ -101,20 +101,29 @@ function setupCopyButtons(): void {
           button.textContent = original;
         }, 2500);
       } else {
-        announce('Kopieren nicht möglich. Bitte die URL markieren und von Hand kopieren.', true);
+        announce('Kopieren nicht möglich. Die URL kann markiert und von Hand kopiert werden.', true);
       }
     });
   });
 }
 
 function setupLightbox(): void {
+  interface LightboxHotspot {
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    label: string;
+    number: number;
+  }
+
   const dialog = document.querySelector<HTMLDialogElement>('#lightbox');
   if (!dialog) return;
   const img = dialog.querySelector<HTMLImageElement>('[data-lightbox-img]');
-  const hotspot = dialog.querySelector<HTMLElement>('[data-lightbox-hotspot]');
+  const hotspotContainer = dialog.querySelector<HTMLElement>('[data-lightbox-hotspots]');
   const caption = dialog.querySelector<HTMLElement>('[data-lightbox-caption]');
   const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-close]');
-  if (!img || !hotspot || !caption) return;
+  if (!img || !hotspotContainer || !caption) return;
 
   let lastTrigger: HTMLElement | null = null;
 
@@ -123,14 +132,36 @@ function setupLightbox(): void {
     const data = trigger.dataset;
     img.src = data.full ?? '';
     img.alt = data.alt ?? '';
-    hotspot.style.setProperty('--hx', `${data.hx}%`);
-    hotspot.style.setProperty('--hy', `${data.hy}%`);
-    hotspot.style.setProperty('--hw', `${data.hw}%`);
-    hotspot.style.setProperty('--hh', `${data.hh}%`);
-    hotspot.style.display = data.label ? '' : 'none';
+
+    let hotspots: LightboxHotspot[] = [];
+    try {
+      const parsed: unknown = JSON.parse(data.hotspots ?? '[]');
+      if (Array.isArray(parsed)) hotspots = parsed as LightboxHotspot[];
+    } catch {
+      hotspots = [];
+    }
+
+    hotspotContainer.replaceChildren();
+    for (const spot of hotspots) {
+      const element = document.createElement('div');
+      element.className = `hotspot hotspot-static${spot.w < 8 || spot.h < 5 ? ' hotspot-compact' : ''}`;
+      element.style.setProperty('--hx', `${spot.x}%`);
+      element.style.setProperty('--hy', `${spot.y}%`);
+      element.style.setProperty('--hw', `${spot.w}%`);
+      element.style.setProperty('--hh', `${spot.h}%`);
+      const badge = document.createElement('span');
+      badge.className = 'hotspot-badge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = String(spot.number);
+      element.appendChild(badge);
+      hotspotContainer.appendChild(element);
+    }
+
     const parts: string[] = [];
     if (data.caption) parts.push(data.caption);
-    if (data.label) parts.push(`Markierung: ${data.label}`);
+    if (hotspots.length > 0) {
+      parts.push(`Markierungen: ${hotspots.map((spot) => `${spot.number} ${spot.label}`).join('; ')}`);
+    }
     caption.textContent = parts.join(' ');
     if (typeof dialog.showModal === 'function') {
       dialog.showModal();
@@ -165,7 +196,11 @@ function setupLightbox(): void {
   });
 
   dialog.addEventListener('close', () => {
+    // Bei sehr schnellem Schließen und erneutem Öffnen darf das verspätete
+    // close-Event die neue Ansicht nicht leeren oder den Fokus stehlen.
+    if (dialog.open) return;
     img.removeAttribute('src');
+    hotspotContainer.replaceChildren();
     lastTrigger?.focus();
     lastTrigger = null;
   });

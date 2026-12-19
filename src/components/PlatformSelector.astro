@@ -17,7 +17,7 @@ const options: Array<{ platform: Platform; path: string; label: string; hint: st
 ---
 
 <nav class:list={['platform-selector', compact && 'platform-selector-compact']} aria-label="Gerät auswählen">
-  <p class="selector-title">Auf welchem Gerät richten Sie den Kalender ein?</p>
+  <p class="selector-title">Auf welchem Gerät soll der Kalender eingerichtet werden?</p>
   <ul class="selector-list">
     {
       options.map((option) => (
@@ -29,7 +29,7 @@ const options: Array<{ platform: Platform; path: string; label: string; hint: st
           >
             <span class="selector-label">{option.label}</span>
             <span class="selector-hint">{option.hint}</span>
-            <span class="detected-badge" hidden>Für Ihr Gerät erkannt</span>
+            <span class="detected-badge" hidden>Automatisch erkannt</span>
           </a>
         </li>
       ))

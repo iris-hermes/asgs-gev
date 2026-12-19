@@ -55,7 +55,7 @@ src/
     datenschutz.astro      Platzhalter (Inhalte liefert die GEV)
     index.astro            Weiterleitung auf /kalender/
   content/docs/iserv/      Starlight-Bereich für die spätere IServ-Anleitung
-  assets/images/kalender/  aufbereitete Bildderivate (WebP/AVIF, mehrbreiten)
+  assets/images/kalender/  PNG-Master und Bildderivate (WebP/AVIF, mehrbreiten)
   styles/kalender.css      Dark/Light/Druck, Barrierefreiheit
 public/                    statische Dateien (derzeit leer)
 ```
@@ -65,28 +65,31 @@ public/                    statische Dateien (derzeit leer)
 Rohmaterial (ODT, PDF, `Bilder/`) bleibt im Nextcloud-Ordner der GEV und wird nie ins Repo kopiert.
 Ins Repository kommen nur die aufbereiteten Derivate unter `src/assets/images/kalender/`.
 
-Dateikonvention: `name.w<breite>.light.webp` / `.avif` (optional zusätzlich `.dark.*`). Der Build
-bevorzugt pro Breite und Format automatisch eine vorhandene Dark-Variante, fällt sonst auf Light
-zurück. Screenshots werden nur im Hell-Modus gepflegt, deshalb gibt es derzeit ausschließlich
-`.light`-Dateien.
+Dateikonvention: optionale PNG-Master als `name.light.png` / `name.dark.png`, Derivate als
+`name.w<breite>.light.webp` / `.avif` und entsprechend `.dark.*`. Die Website zeigt bei einem
+Theme-Wechsel die passende Variante; fehlt eine Dark-Variante, bleibt die Light-Variante sichtbar.
+PNG-Master werden für die Lightbox verwendet, sofern vorhanden.
 
-Bei den fünf Pilot-Screenshots wurden die handgezeichneten roten Wachsmalkreise vor der
-Skalierung entfernt und durch die Hotspots in `src/data/screenshots.ts` ersetzt (rote
-Redaktionsbalken in `google-app-sync` blieben unangetastet).
+Bei den älteren iPhone-/App-Screenshots wurden die handgezeichneten roten Wachsmalkreise vor der
+Skalierung entfernt und durch Hotspots ersetzt. Die drei aktuellen Google-Browser-Paare wurden
+ohne pixelige Veränderung übernommen.
 
 Beispiel für ein neues Derivat (ImageMagick 7):
 
 ```bash
-magick quelle.png -strip -resize "800x>" -quality 82 \
+magick quelle.png -strip -resize "800x>" -quality 88 \
   src/assets/images/kalender/beispiel.w800.light.webp
-magick quelle.png -strip -resize "800x>" -quality 52 \
+magick quelle.png -strip -resize "800x>" -quality 55 \
   src/assets/images/kalender/beispiel.w800.light.avif
 ```
 
 - `-strip` entfernt Metadaten, jede Datei bleibt unter ca. 200 KB.
 - Breiten so wählen, dass sie zur Bildgröße passen (z. B. 480, 800, 1280, Originalbreite).
-- Neue Screenshots werden in `src/data/screenshots.ts` mit Alt-Text, Caption und Hotspot
-  (Prozentangaben relativ zur Bildfläche) eingetragen.
+- Neue Screenshots werden in `src/data/screenshots.ts` mit Alt-Text, Caption, Bildmaßen und
+  Hotspots eingetragen. Mehrere Hotspots sind möglich; bei unterschiedlichen Light-/Dark-Zuschnitten
+  werden die Prozentkoordinaten je Theme gepflegt.
+- Werden PNG-Master pixelig verändert, anschließend verlustfrei mit `oxipng` nachkomprimieren.
+  Ein reines Umbenennen/Verschieben verändert die PNG-Daten nicht.
 
 ## Deployment (GitHub Pages)
 
@@ -126,8 +129,11 @@ Für anonyme Beiträge (Konvention aus dem Nachbarprojekt):
 
 ## Regeln für Inhalte
 
-- Sprache: Deutsch, konsequent Sie-Form.
+- Sprache: Deutsch mit neutralem Anleitungston – Infinitiv für Schritte, gelegentlich „man“ und
+  Passiv für Abläufe; keine Sie- oder Du-Ansprache.
 - Keine echten Namen, E-Mail-Adressen, Klassen oder Konten in Text und Bildern; fiktive Beispiele
-  verwenden.
+  verwenden. Ausnahme: Die aktuellen Google-Browser-Screenshots `google-web-add`, `google-web-url`
+  und `google-web-result` wurden vom Eigentümer trotz sichtbarer Schul-/Termindetails ausdrücklich
+  für die Veröffentlichung freigegeben.
 - Die Kalender-URL steht nur einmal in `src/data/kalender.ts`.
 - Kein Tracking, keine Analytics, keine Cookies.

@@ -22,8 +22,8 @@ const base = import.meta.env.BASE_URL;
     <p class="eyebrow">Google Kalender</p>
     <h1>Schulkalender auf Android einbinden</h1>
     <p class="lead">
-      Bei Google Kalender richten Sie den Schulkalender einmal im Browser ein. Anschließend können Sie
-      ihn auch in der Google Kalender App auf dem Smartphone sichtbar schalten.
+      Um den Schulkalender in der Google Kalender App sichtbar schalten zu können, richtet man ihn
+      zunächst einmal im Browser ein.
     </p>
   </header>
 
@@ -38,16 +38,15 @@ const base = import.meta.env.BASE_URL;
       <li>
         <Step number={1} title="Google Kalender öffnen" headingLevel={3} id="android-1">
           <p>
-            Öffnen Sie <strong>calendar.google.com</strong> im Browser und melden Sie sich bei Bedarf mit
-            Ihrem Google-Konto an.
+            <strong>calendar.google.com</strong> im Browser öffnen und sich bei Bedarf mit dem
+            Google-Konto anmelden.
           </p>
         </Step>
       </li>
       <li>
         <Step number={2} title="Weitere Kalender aufklappen" headingLevel={3} id="android-2">
           <p>
-            Klicken Sie in der Seitenleiste unter <strong>„Meine Kalender“</strong> auf das
-            <strong>Pluszeichen</strong> neben <strong>„Weitere Kalender“</strong>.
+            In der Seitenleiste unter <strong>„Meine Kalender“</strong> auf das <strong>Pluszeichen</strong> neben <strong>„Weitere Kalender“</strong> klicken.
           </p>
           <Screenshot name="google-web-add" />
         </Step>
@@ -55,9 +54,7 @@ const base = import.meta.env.BASE_URL;
       <li>
         <Step number={3} title="Kalender per URL hinzufügen" headingLevel={3} id="android-3">
           <p>
-            Wählen Sie <strong>„Per URL“</strong>, fügen Sie die Kalender-URL in das Feld
-            <strong>„URL des Kalenders“</strong> ein und klicken Sie auf
-            <strong>„Kalender hinzufügen“</strong>.
+            <strong>„Per URL“</strong> auswählen, die Kalender-URL in das Feld <strong>„URL des Kalenders“</strong> einfügen und auf <strong>„Kalender hinzufügen“</strong> klicken.
           </p>
           <CopyUrlButton compact buttonLabel="URL kopieren" />
           <Screenshot name="google-web-url" />
@@ -81,9 +78,9 @@ const base = import.meta.env.BASE_URL;
       <li>
         <Step number={5} title="Kalender in der App aktivieren" headingLevel={3} id="android-5">
           <p>
-            Öffnen Sie die Google Kalender App auf Ihrem Android-Smartphone, öffnen Sie die Kalenderliste
-            und haken Sie den Kalender der Schule an. Tippen Sie anschließend auf
-            <strong>„Jetzt synchronisieren“</strong>, damit die Termine sofort erscheinen.
+            Google Kalender App auf dem Android-Smartphone öffnen, die Kalenderliste aufrufen und den
+            Schulkalender aktivieren. Anschließend <strong>„Jetzt synchronisieren“</strong> antippen,
+            damit die Termine sofort erscheinen.
           </p>
           <Screenshot name="google-app-sync" />
         </Step>
@@ -94,9 +91,8 @@ const base = import.meta.env.BASE_URL;
   <aside class="note note-tip" aria-labelledby="tipp-android">
     <h2 id="tipp-android">Tipp</h2>
     <p>
-      Falls Sie am Smartphone eine andere Kalender-App als Google Kalender verwenden, fragen Sie bei Ihrer
-      App nach der Funktion „Per URL hinzufügen“ oder „Kalender abonnieren“ – die Kalender-URL aus
-      Schritt 3 bleibt dieselbe.
+      Bei einer anderen Kalender-App auf dem Smartphone heißt die Funktion möglicherweise
+      „Per URL hinzufügen“ oder „Kalender abonnieren“. Die Kalender-URL aus Schritt 3 bleibt dieselbe.
     </p>
   </aside>
 </KalenderLayout>
