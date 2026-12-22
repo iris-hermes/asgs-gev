@@ -144,7 +144,7 @@ function setupLightbox(): void {
     hotspotContainer.replaceChildren();
     for (const spot of hotspots) {
       const element = document.createElement('div');
-      element.className = `hotspot hotspot-static${spot.w < 8 || spot.h < 5 ? ' hotspot-compact' : ''}`;
+      element.className = `hotspot hotspot-static${spot.w < 8 || spot.h < 5 ? ' hotspot-compact' : ''}${spot.y < 4 ? ' hotspot-edge-top' : ''}`;
       element.style.setProperty('--hx', `${spot.x}%`);
       element.style.setProperty('--hy', `${spot.y}%`);
       element.style.setProperty('--hw', `${spot.w}%`);

@@ -53,7 +53,10 @@ const variants = themes.map((theme) => {
 
   const largest = widths[widths.length - 1];
   const fallbackUrl = fileFor(theme, 'webp', largest) ?? '';
-  const fullUrl = files[`/src/assets/images/kalender/${name}.${theme}.png`] ?? fallbackUrl;
+  const fullUrl = files[`/src/assets/images/kalender/${name}.${theme}.png`]
+    ?? files[`/src/assets/images/kalender/${name}.${theme}.jpg`]
+    ?? files[`/src/assets/images/kalender/${name}.${theme}.jpeg`]
+    ?? fallbackUrl;
   const hotspots = meta.hotspots.flatMap((hotspot, index) => {
     const area = theme === 'light' ? hotspot.light : hotspot.dark;
     return area ? [{ ...area, label: hotspot.label, number: index + 1 }] : [];
@@ -114,7 +117,11 @@ const portrait = meta.light.height > meta.light.width * 1.15;
               variant.hotspots.map((hotspot) => (
                 <button
                   type="button"
-                  class:list={['hotspot', (hotspot.w < 8 || hotspot.h < 5) && 'hotspot-compact']}
+                  class:list={[
+                    'hotspot',
+                    (hotspot.w < 8 || hotspot.h < 5) && 'hotspot-compact',
+                    hotspot.y < 4 && 'hotspot-edge-top',
+                  ]}
                   aria-label={`${hotspot.label} – Screenshot vergrößert anzeigen`}
                   style={`--hx: ${hotspot.x}%; --hy: ${hotspot.y}%; --hw: ${hotspot.w}%; --hh: ${hotspot.h}%`}
                   {...variant.lightboxAttrs}

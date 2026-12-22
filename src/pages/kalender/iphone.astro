@@ -4,6 +4,7 @@ import PlatformSelector from '../../components/PlatformSelector.astro';
 import CopyUrlButton from '../../components/CopyUrlButton.astro';
 import Screenshot from '../../components/Screenshot.astro';
 import Step from '../../components/Step.astro';
+import { calendarName } from '../../data/kalender';
 ---
 
 <KalenderLayout
@@ -21,7 +22,7 @@ import Step from '../../components/Step.astro';
     <p class="eyebrow">Apple Kalender</p>
     <h1>Schulkalender auf dem iPhone oder iPad einbinden</h1>
     <p class="lead">
-      Der Schulkalender lässt sich mit der integrierten Kalender-App auf iPhone und iPad in vier Schritten
+      Der Schulkalender lässt sich mit der integrierten Kalender-App auf iPhone und iPad in acht Schritten
       abonnieren. Benötigt wird nur die Kalender-URL von der <a href={import.meta.env.BASE_URL + 'kalender/'}>Übersichtsseite</a>.
     </p>
   </header>
@@ -31,33 +32,51 @@ import Step from '../../components/Step.astro';
   <ol class="steps-timeline" role="list">
     <li>
       <Step number={1} title="Kalender-App öffnen" id="schritt-1">
-        <p>
-          Apple-App <strong>„Kalender“</strong> öffnen und unten in der Leiste <strong>„Kalender“</strong> antippen, um zur Kalenderliste zu wechseln.
-        </p>
+        <p>Apple-App <strong>„Kalender“</strong> öffnen.</p>
       </Step>
     </li>
     <li>
-      <Step number={2} title="Kalenderabonnement hinzufügen" id="schritt-2">
-        <p>
-          Unten <strong>„Hinzufügen“</strong> und anschließend <strong>„Kalenderabonnement hinzufügen“</strong> antippen.
-        </p>
+      <Step number={2} title="Kalenderliste öffnen" id="schritt-2">
+        <p>Unten in der Leiste das Kalender-Symbol antippen. Dadurch wird die Liste der Kalender geöffnet.</p>
+        <Screenshot name="apple-calendar" />
       </Step>
     </li>
     <li>
-      <Step number={3} title="Kalender-URL einfügen und abonnieren" id="schritt-3">
-        <p>
-          Kalender-URL in das Eingabefeld einfügen und <strong>„Abonnieren“</strong> antippen.
-        </p>
+      <Step number={3} title="„Hinzufügen“ antippen" id="schritt-3">
+        <p>In der Kalenderliste nach unten scrollen und <strong>„Hinzufügen“</strong> antippen.</p>
+        <Screenshot name="apple-add" />
+      </Step>
+    </li>
+    <li>
+      <Step number={4} title="Kalenderabonnement hinzufügen" id="schritt-4">
+        <p>Im Menü <strong>„Kalenderabonnement hinzufügen“</strong> antippen.</p>
+        <Screenshot name="apple-subscription" />
+      </Step>
+    </li>
+    <li>
+      <Step number={5} title="Abo-URL einfügen und suchen" id="schritt-5">
+        <p>Kalender-URL in das Feld <strong>„Abo-URL“</strong> einfügen und anschließend <strong>„Suchen“</strong> antippen.</p>
         <CopyUrlButton compact buttonLabel="URL kopieren" />
+        <Screenshot name="apple-url" />
       </Step>
     </li>
     <li>
-      <Step number={4} title="Termine prüfen" id="schritt-4">
+      <Step number={6} title="Titel vergeben und Abonnement bestätigen" id="schritt-6">
+        <p>Im Feld „Titel“ <strong>{calendarName}</strong> eingeben. Anschließend oben rechts das rote Bestätigungssymbol mit dem weißen Häkchen antippen.</p>
+        <Screenshot name="apple-title" />
+      </Step>
+    </li>
+    <li>
+      <Step number={7} title="Schulkalender in der Liste aktivieren" id="schritt-7">
+        <p>In der Kalenderliste sicherstellen, dass der Eintrag <strong>{calendarName}</strong> ausgewählt ist. Ist er noch nicht aktiviert, den Eintrag antippen.</p>
+      </Step>
+    </li>
+    <li>
+      <Step number={8} title="Kalenderliste schließen und Termine prüfen" id="schritt-8">
         <p>
-          Die Termine erscheinen nun in der Monatsansicht. Falls der Schulkalender noch nicht sichtbar
-          ist: Oben links über das Menüsymbol die Kalenderliste öffnen und den Eintrag aktivieren.
+          Kalenderliste schließen und zur Tages- oder Monatsansicht wechseln. Dort erscheinen die Schultermine.
+          An Tagen ohne Schultermin bleibt die Ansicht entsprechend leer – es gibt nicht jeden Tag einen Termin.
         </p>
-        <Screenshot name="apple-result" />
       </Step>
     </li>
   </ol>

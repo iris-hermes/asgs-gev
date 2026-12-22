@@ -55,7 +55,7 @@ src/
     datenschutz.astro      Platzhalter (Inhalte liefert die GEV)
     index.astro            Weiterleitung auf /kalender/
   content/docs/iserv/      Starlight-Bereich für die spätere IServ-Anleitung
-  assets/images/kalender/  PNG-Master und Bildderivate (WebP/AVIF, mehrbreiten)
+  assets/images/kalender/  PNG-/JPEG-Master und Bildderivate (WebP/AVIF, mehrbreiten)
   styles/kalender.css      Dark/Light/Druck, Barrierefreiheit
 public/                    statische Dateien (derzeit leer)
 ```
@@ -65,13 +65,13 @@ public/                    statische Dateien (derzeit leer)
 Rohmaterial (ODT, PDF, `Bilder/`) bleibt im Nextcloud-Ordner der GEV und wird nie ins Repo kopiert.
 Ins Repository kommen nur die aufbereiteten Derivate unter `src/assets/images/kalender/`.
 
-Dateikonvention: optionale PNG-Master als `name.light.png` / `name.dark.png`, Derivate als
-`name.w<breite>.light.webp` / `.avif` und entsprechend `.dark.*`. Die Website zeigt bei einem
-Theme-Wechsel die passende Variante; fehlt eine Dark-Variante, bleibt die Light-Variante sichtbar.
-PNG-Master werden für die Lightbox verwendet, sofern vorhanden.
+Dateikonvention: optionale PNG-/JPEG-Master als `name.light.png` / `name.dark.png` oder
+`name.light.jpg` / `name.dark.jpg`, Derivate als `name.w<breite>.light.webp` / `.avif` und
+entsprechend `.dark.*`. Die Website zeigt bei einem Theme-Wechsel die passende Variante; fehlt eine
+Dark-Variante, bleibt die Light-Variante sichtbar. Vorhandene Master werden für die Lightbox verwendet.
 
-Bei den älteren iPhone-/App-Screenshots wurden die handgezeichneten roten Wachsmalkreise vor der
-Skalierung entfernt und durch Hotspots ersetzt. Die drei aktuellen Google-Browser-Paare wurden
+Beim älteren Android-App-Screenshot wurden die handgezeichneten roten Wachsmalkreise vor der
+Skalierung entfernt und durch Hotspots ersetzt. Die aktuellen Google-Browser- und iPhone-Paare wurden
 ohne pixelige Veränderung übernommen.
 
 Beispiel für ein neues Derivat (ImageMagick 7):
@@ -89,7 +89,8 @@ magick quelle.png -strip -resize "800x>" -quality 55 \
   Hotspots eingetragen. Mehrere Hotspots sind möglich; bei unterschiedlichen Light-/Dark-Zuschnitten
   werden die Prozentkoordinaten je Theme gepflegt.
 - Werden PNG-Master pixelig verändert, anschließend verlustfrei mit `oxipng` nachkomprimieren.
-  Ein reines Umbenennen/Verschieben verändert die PNG-Daten nicht.
+  JPEG-Master werden nicht erneut als JPEG komprimiert; die Derivate entstehen als WebP/AVIF.
+  Ein reines Umbenennen/Verschieben verändert die Originaldaten nicht.
 
 ## Deployment (GitHub Pages)
 
@@ -132,8 +133,9 @@ Für anonyme Beiträge (Konvention aus dem Nachbarprojekt):
 - Sprache: Deutsch mit neutralem Anleitungston – Infinitiv für Schritte, gelegentlich „man“ und
   Passiv für Abläufe; keine Sie- oder Du-Ansprache.
 - Keine echten Namen, E-Mail-Adressen, Klassen oder Konten in Text und Bildern; fiktive Beispiele
-  verwenden. Ausnahme: Die aktuellen Google-Browser-Screenshots `google-web-add`, `google-web-url`
-  und `google-web-result` wurden vom Eigentümer trotz sichtbarer Schul-/Termindetails ausdrücklich
-  für die Veröffentlichung freigegeben.
+  verwenden. Ausnahme: Die aktuellen Google-Browser-Screenshots `google-web-add`, `google-web-url`,
+  `google-web-result` und die iPhone-Screenshots `apple-calendar`, `apple-add`, `apple-subscription`,
+  `apple-url`, `apple-title` sowie der Schulname im iPhone-Text wurden vom Eigentümer trotz sichtbarer
+  Schul-/Termindetails ausdrücklich für die Veröffentlichung freigegeben.
 - Die Kalender-URL steht nur einmal in `src/data/kalender.ts`.
 - Kein Tracking, keine Analytics, keine Cookies.

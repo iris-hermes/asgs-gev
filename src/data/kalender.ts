@@ -9,6 +9,13 @@ export const calendarUrlDisplay = calendarUrl;
 
 export const calendarTitle = 'Schulkalender';
 
+/** Aus dem Hostnamen abgeleiteter Schulname für den Titel des Kalenderabonnements. */
+export const calendarName = new URL(calendarUrl).hostname
+  .split('.')[0]
+  .split('-')
+  .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+  .join('-');
+
 export type Platform = 'ios' | 'android' | 'desktop';
 
 export const platformLabels: Record<Platform, string> = {

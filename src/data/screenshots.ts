@@ -84,14 +84,78 @@ export const screenshots = {
       },
     ],
   },
-  'apple-result': {
-    alt: 'Screenshot: Kalender-App auf dem iPhone in der Monatsansicht mit farbigen Terminbalken. Oben links ist das Menüsymbol für die Kalenderliste hervorgehoben.',
-    caption: 'iPhone: Die Termine erscheinen in der Monatsansicht. Die Kalenderliste lässt sich über das Menü oben links öffnen.',
-    light: { width: 1080, height: 1178 },
+  'apple-calendar': {
+    alt: 'Screenshot: Tagesansicht der Apple Kalender-App auf dem iPhone. Unten in der Leiste ist das Kalender-Symbol zu sehen.',
+    caption: 'iPhone: Unten in der Leiste das Kalender-Symbol antippen, um die Kalenderliste zu öffnen.',
+    light: { width: 1206, height: 2622 },
+    dark: { width: 1206, height: 2622 },
     hotspots: [
       {
-        label: 'Menü für die Kalenderliste',
-        light: { x: 2, y: 1, w: 22, h: 16 },
+        label: 'Kalender-Symbol in der unteren Leiste',
+        light: { x: 29.02, y: 90.39, w: 12.44, h: 6.48 },
+        dark: { x: 29.02, y: 90.39, w: 12.44, h: 6.48 },
+      },
+    ],
+  },
+  'apple-add': {
+    alt: 'Screenshot: Unterer Bereich der Kalenderliste auf dem iPhone mit der Schaltfläche „Hinzufügen“.',
+    caption: 'In der Kalenderliste nach unten scrollen und „Hinzufügen“ antippen.',
+    light: { width: 1206, height: 1397 },
+    dark: { width: 1206, height: 1435 },
+    hotspots: [
+      {
+        label: 'Schaltfläche „Hinzufügen“',
+        light: { x: 3.73, y: 78.74, w: 92.45, h: 10.38 },
+        dark: { x: 3.73, y: 78.75, w: 92.45, h: 10.45 },
+      },
+    ],
+  },
+  'apple-subscription': {
+    alt: 'Screenshot: Auswahlmenü in der Apple Kalender-App mit dem Eintrag „Kalenderabonnement hinzufügen“.',
+    caption: 'Im Menü „Kalenderabonnement hinzufügen“ antippen.',
+    light: { width: 1206, height: 1436 },
+    dark: { width: 1206, height: 1433 },
+    hotspots: [
+      {
+        label: 'Eintrag „Kalenderabonnement hinzufügen“',
+        light: { x: 9.12, y: 45.26, w: 62.19, h: 12.53 },
+        dark: { x: 9.12, y: 45.36, w: 62.19, h: 12.56 },
+      },
+    ],
+  },
+  'apple-url': {
+    alt: 'Screenshot: Dialog „Kalenderabonnement hinzufügen“ auf dem iPhone mit dem Feld „Abo-URL“ und der Schaltfläche „Suchen“.',
+    caption: 'Kalender-URL in das Feld „Abo-URL“ einfügen und anschließend „Suchen“ antippen.',
+    light: { width: 1206, height: 1181 },
+    dark: { width: 1206, height: 1132 },
+    hotspots: [
+      {
+        label: 'Feld „Abo-URL“',
+        light: { x: 3.73, y: 57.58, w: 92.45, h: 14.39 },
+        dark: { x: 3.73, y: 59.63, w: 92.45, h: 15.02 },
+      },
+      {
+        label: 'Schaltfläche „Suchen“',
+        light: { x: 3.73, y: 80.44, w: 92.45, h: 12.7 },
+        dark: { x: 3.73, y: 83.04, w: 92.45, h: 13.25 },
+      },
+    ],
+  },
+  'apple-title': {
+    alt: 'Screenshot: Dialog für das Kalenderabonnement auf dem iPhone mit dem Feld „Titel“ und dem roten Bestätigungssymbol oben rechts.',
+    caption: 'Als Titel den Schulnamen eingeben und danach oben rechts das rote Bestätigungssymbol antippen.',
+    light: { width: 1206, height: 2406 },
+    dark: { width: 1206, height: 2406 },
+    hotspots: [
+      {
+        label: 'Feld „Titel“',
+        light: { x: 3.73, y: 42.39, w: 92.45, h: 6.65 },
+        dark: { x: 3.73, y: 42.39, w: 92.45, h: 6.65 },
+      },
+      {
+        label: 'Rotes Bestätigungssymbol oben rechts',
+        light: { x: 84.58, y: 1.25, w: 11.61, h: 5.82 },
+        dark: { x: 84.58, y: 1.25, w: 11.61, h: 5.82 },
       },
     ],
   },
