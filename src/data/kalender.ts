@@ -16,10 +16,9 @@ export const calendarName = new URL(calendarUrl).hostname
   .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
   .join('-');
 
-export type Platform = 'ios' | 'android' | 'desktop';
+export type Platform = 'ios' | 'android';
 
 export const platformLabels: Record<Platform, string> = {
   ios: 'iPhone / iPad',
   android: 'Android',
-  desktop: 'Rechner',
 };

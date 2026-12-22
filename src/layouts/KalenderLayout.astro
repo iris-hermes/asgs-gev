@@ -34,24 +34,30 @@ const pageTitle = `${title} – GEV-Anleitungen`;
           root.dataset.theme = 'light';
         }
         try {
-          var valid = ['ios', 'android', 'desktop'];
-          var paths = { ios: 'kalender/iphone/', android: 'kalender/android/', desktop: 'kalender/rechner/' };
+          var valid = ['ios', 'android'];
+          var paths = { ios: 'kalender/iphone/', android: 'kalender/android/' };
           var base = root.dataset.base || '/';
           var page = root.dataset.pagePlatform || '';
           var q = new URLSearchParams(location.search).get('platform');
           var stored = localStorage.getItem('gev-platform');
+          if (stored && valid.indexOf(stored) === -1) {
+            try { localStorage.removeItem('gev-platform'); } catch (e) {}
+            stored = null;
+          }
           var platform = valid.indexOf(q) !== -1 ? q : (valid.indexOf(stored) !== -1 ? stored : null);
           if (valid.indexOf(q) !== -1) {
             try { localStorage.setItem('gev-platform', q); } catch (e) {}
             if (q !== page) { location.replace(base + paths[q]); return; }
           } else if (!platform) {
             var ua = navigator.userAgent || '';
-            platform = /iPhone|iPad|iPod/i.test(ua) ? 'ios' : (/Android/i.test(ua) ? 'android' : 'desktop');
-            try { localStorage.setItem('gev-platform', platform); } catch (e) {}
+            platform = /iPhone|iPad|iPod/i.test(ua) ? 'ios' : (/Android/i.test(ua) ? 'android' : '');
+            if (platform) {
+              try { localStorage.setItem('gev-platform', platform); } catch (e) {}
+            }
           }
-          root.dataset.platform = platform;
+          root.dataset.platform = platform || '';
         } catch (e) {
-          root.dataset.platform = 'desktop';
+          root.dataset.platform = '';
         }
       })();
     </script>

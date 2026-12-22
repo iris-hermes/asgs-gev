@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
 
 // Domain und Basis-Pfad sind über Umgebungsvariablen zentral konfigurierbar.
 // Für GitHub Pages (Org iris-hermes, Repo asgs-gev) sind das die Defaults.
@@ -14,6 +15,9 @@ export default defineConfig({
     format: 'directory',
   },
   integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/kalender/rechner/'),
+    }),
     starlight({
       title: 'GEV-Anleitungen',
       description: 'Anleitungen der Gesamtelternvertretung',
@@ -28,7 +32,6 @@ export default defineConfig({
             { label: 'Überblick', link: '/kalender/' },
             { label: 'iPhone / iPad', link: '/kalender/iphone/' },
             { label: 'Android', link: '/kalender/android/' },
-            { label: 'Rechner', link: '/kalender/rechner/' },
           ],
         },
         {

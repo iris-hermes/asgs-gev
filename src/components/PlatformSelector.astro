@@ -12,12 +12,11 @@ const base = import.meta.env.BASE_URL;
 const options: Array<{ platform: Platform; path: string; label: string; hint: string }> = [
   { platform: 'ios', path: 'kalender/iphone/', label: 'iPhone / iPad', hint: 'Apple Kalender' },
   { platform: 'android', path: 'kalender/android/', label: 'Android', hint: 'Google Kalender' },
-  { platform: 'desktop', path: 'kalender/rechner/', label: 'Rechner', hint: 'Google Kalender im Browser' },
 ];
 ---
 
-<nav class:list={['platform-selector', compact && 'platform-selector-compact']} aria-label="Gerät auswählen">
-  <p class="selector-title">Auf welchem Gerät soll der Kalender eingerichtet werden?</p>
+<nav class:list={['platform-selector', compact && 'platform-selector-compact']} aria-label="Smartphone auswählen">
+  <p class="selector-title">Auf welchem Smartphone soll der Kalender eingerichtet werden?</p>
   <ul class="selector-list">
     {
       options.map((option) => (

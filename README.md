@@ -9,8 +9,8 @@ und nutzt Starlight; der Kalender-Bereich besteht aus schlanken eigenen Astro-Se
 - **Astro** (statische Ausgabe) mit **Starlight** für den späteren IServ-Bereich
 - **Pagefind** (clientseitige Suche, kommt über Starlight) – kein Server, kein Tracking, keine Cookies
 - Bilder als WebP/AVIF mit `srcset`, Hotspots und Lightbox; keine GIFs, keine Videos
-- Geräte-Selector (iPhone / iPad, Android, Rechner) mit Auto-Erkennung, `localStorage` und
-  Deep-Link `?platform=ios|android|desktop`
+- Geräte-Selector (iPhone / iPad, Android) mit Auto-Erkennung, `localStorage` und
+  Deep-Link `?platform=ios|android`
 
 ## Lokale Entwicklung
 
@@ -50,7 +50,7 @@ src/
   layouts/KalenderLayout.astro
   components/              PlatformSelector, CopyUrlButton, Screenshot, Step
   pages/
-    kalender/              /kalender/ + iphone/ + android/ + rechner/
+    kalender/              /kalender/ + iphone/ + android/ + rechner/ (Weiterleitung)
     impressum.astro        Platzhalter (Inhalte liefert die GEV)
     datenschutz.astro      Platzhalter (Inhalte liefert die GEV)
     index.astro            Weiterleitung auf /kalender/
@@ -127,6 +127,8 @@ Für anonyme Beiträge (Konvention aus dem Nachbarprojekt):
 - Impressum und Datenschutzerklärung: Inhalte und Freigabe durch die GEV
 - QR-Codes erst nach Domain-Entscheidung
 - IServ-Bereich (`src/content/docs/iserv/`) mit der eigentlichen Anleitung füllen
+- Desktop-Anleitung: Beispielanwendung wie Outlook, Thunderbird oder Apple Kalender noch auswählen;
+  bis dahin gibt es keine eigene Desktop-Seite, nur eine Weiterleitung von `/kalender/rechner/`
 
 ## Regeln für Inhalte
 
